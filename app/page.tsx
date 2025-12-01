@@ -245,7 +245,7 @@ const getStatusBgColor = (status: string) => {
 // COMPONENTS - AUTH SCREEN
 // ============================================================================
 
-const AuthScreen: React.FC<{ onLogin: (role: string) => void }> = ({ onLogin }) => {
+const AuthScreen: React.FC<{ onLogin: (role: 'OWNER' | 'DRIVER') => void }> = ({ onLogin }) => {
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-600 to-blue-800 flex items-center justify-center p-4">
       <div className="w-full max-w-md">
@@ -1052,8 +1052,8 @@ const BottomNav: React.FC<{
 // ============================================================================
 
 const FloatingPreviewTool: React.FC<{
-  currentRole: string;
-  onRoleChange: (role: string) => void;
+  currentRole: 'OWNER' | 'DRIVER';
+  onRoleChange: (role: 'OWNER' | 'DRIVER') => void;
 }> = ({ currentRole, onRoleChange }) => {
   const [isOpen, setIsOpen] = useState(false);
 
@@ -1069,8 +1069,8 @@ const FloatingPreviewTool: React.FC<{
           </div>
           <div className="space-y-2">
             {[
-              { role: 'OWNER', label: 'Fleet Manager' },
-              { role: 'DRIVER', label: 'Driver' },
+              { role: 'OWNER' as const, label: 'Fleet Manager' },
+              { role: 'DRIVER' as const, label: 'Driver' },
             ].map((option) => (
               <button
                 key={option.role}
